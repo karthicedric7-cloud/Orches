@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Orches — The Backend Cloud</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg2: #f7f7f7;
+      --border: #e5e5e5;
+      --border-dark: #d0d0d0;
+      --text: #0a0a0a;
+      --muted: #737373;
+      --subtle: #a3a3a3;
+      --green: #16a34a;
+      --green-bg: #f0fdf4;
+      --green-border: #bbf7d0;
+      --red-bg: #fef2f2;
+      --red: #dc2626;
+      --yellow: #d97706;
+      --yellow-bg: #fffbeb;
+      --code-bg: #f5f5f5;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
+    .nav-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; color: var(--text); text-decoration: none; }
+    .nav-center { display: flex; gap: 4px; }
+    .nav-center a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: all 0.15s; }
+    .nav-center a:hover { color: var(--text); background: var(--bg2); }
+    .nav-right { display: flex; gap: 8px; align-items: center; }
+    .btn-ghost { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 7px 14px; border-radius: 7px; border: 1px solid var(--border); transition: all 0.15s; background: var(--bg); }
+    .btn-ghost:hover { color: var(--text); border-color: var(--border-dark); }
+    .btn-dark { color: #fff; background: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: 7px; transition: opacity 0.15s; }
+    .btn-dark:hover { opacity: 0.82; }
+    .hero { padding: 140px 40px 100px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; margin-bottom: 28px; }
+    .hero-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
+    h1 { font-size: 52px; font-weight: 700; letter-spacing: -2.5px; line-height: 1.05; margin-bottom: 20px; }
+    .hero-desc { font-size: 17px; color: var(--muted); line-height: 1.65; font-weight: 400; margin-bottom: 36px; max-width: 420px; }
+    .hero-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+    .btn-primary { background: var(--text); color: #fff; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity 0.15s; }
+    .btn-primary:hover { opacity: 0.8; }
+    .btn-outline { background: var(--bg); color: var(--text); padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--border-dark); transition: background 0.15s; }
+    .btn-outline:hover { background: var(--bg2); }
+    .hero-meta { display: flex; gap: 28px; margin-top: 32px; }
+    .meta-item { display: flex; flex-direction: column; }
+    .meta-num { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
+    .meta-label { font-size: 12px; color: var(--subtle); font-weight: 500; margin-top: 2px; }
+    .terminal { background: #0a0a0a; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
+    .terminal-header { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: #141414; border-bottom: 1px solid #262626; }
+    .dot { width: 11px; height: 11px; border-radius: 50%; }
+    .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
+    .t-title { margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #525252; }
+    .terminal-body { padding: 22px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; }
+    .t-prompt { color: #525252; } .t-cmd { color: #e5e5e5; } .t-info { color: #737373; }
+    .t-warn { color: #f59e0b; } .t-err { color: #f87171; } .t-ok { color: #4ade80; } .t-key { color: #93c5fd; }
+    .divider { height: 1px; background: var(--border); max-width: 1100px; margin: 0 auto; }
+    .section { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
+    .section-tag { font-size: 12px; font-weight: 600; color: var(--subtle); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 12px; }
+    .section-title { font-size: 36px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px; }
+    .section-sub { font-size: 16px; color: var(--muted); max-width: 480px; line-height: 1.6; font-weight: 400; margin-bottom: 52px; }
+    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .step { background: var(--bg); padding: 32px 28px; }
+    .step-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--subtle); font-weight: 500; margin-bottom: 20px; letter-spacing: 1px; }
+    .step-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.3px; }
+    .step-desc { font-size: 14px; color: var(--muted); line-height: 1.65; font-weight: 400; margin-bottom: 20px; }
+    .step-cmd { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); background: var(--code-bg); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); }
+    .checks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .check { background: var(--bg); padding: 24px; transition: background 0.15s; }
+    .check:hover { background: var(--bg2); }
+    .check-header { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .check-icon { width: 26px; height: 26px; border-radius: 6px; display: flex; align-items: center; justify-content: center; font-size: 12px; flex-shrink: 0; }
+    .icon-red { background: var(--red-bg); color: var(--red); }
+    .icon-yellow { background: var(--yellow-bg); color: var(--yellow); }
+    .check-name { font-size: 14px; font-weight: 600; letter-spacing: -0.2px; }
+    .check-desc { font-size: 13px; color: var(--muted); line-height: 1.6; margin-bottom: 10px; }
+    .check-tag { font-family: 'JetBrains Mono', monospace; font-size: 10px; color: var(--subtle); background: var(--code-bg); padding: 2px 7px; border-radius: 4px; border: 1px solid var(--border); }
+    .install-section { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .install-inner { max-width: 1100px; margin: 0 auto; padding: 80px 40px; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .install-left h2 { font-size: 36px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px; }
+    .install-left p { color: var(--muted); font-size: 15px; line-height: 1.65; margin-bottom: 28px; }
+    .install-box { display: flex; align-items: center; justify-content: space-between; background: var(--bg); border: 1px solid var(--border-dark); border-radius: 8px; padding: 12px 16px; margin-bottom: 12px; }
+    .install-cmd { font-family: 'JetBrains Mono', monospace; font-size: 13px; color: var(--text); font-weight: 500; }
+    .copy-btn { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: var(--muted); background: var(--bg2); border: 1px solid var(--border); padding: 4px 10px; border-radius: 5px; cursor: pointer; transition: all 0.15s; }
+    .copy-btn:hover { color: var(--text); border-color: var(--border-dark); }
+    .install-links { display: flex; gap: 8px; flex-wrap: wrap; }
+    .install-links a { font-size: 13px; font-weight: 500; color: var(--muted); text-decoration: none; padding: 6px 12px; border: 1px solid var(--border); border-radius: 6px; background: var(--bg); transition: all 0.15s; }
+    .install-links a:hover { color: var(--text); border-color: var(--border-dark); }
+    .frameworks { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .framework { background: var(--bg); border: 1px solid var(--border); border-radius: 8px; padding: 16px 18px; display: flex; align-items: flex-start; gap: 12px; }
+    .fw-icon { font-size: 20px; line-height: 1; margin-top: 2px; }
+    .fw-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
+    .fw-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .cta { text-align: center; padding: 100px 40px; max-width: 580px; margin: 0 auto; }
+    .cta h2 { font-size: 44px; font-weight: 700; letter-spacing: -2px; line-height: 1.05; margin-bottom: 16px; }
+    .cta p { color: var(--muted); font-size: 16px; margin-bottom: 36px; line-height: 1.6; }
+    .cta-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    footer { border-top: 1px solid var(--border); padding: 32px 40px; display: flex; justify-content: space-between; align-items: center; }
+    .footer-logo { font-size: 14px; font-weight: 700; color: var(--text); }
+    .footer-links { display: flex; gap: 20px; list-style: none; }
+    .footer-links a { color: var(--muted); text-decoration: none; font-size: 13px; font-weight: 500; transition: color 0.15s; }
+    .footer-links a:hover { color: var(--text); }
+    .footer-copy { font-size: 12px; color: var(--subtle); font-family: 'JetBrains Mono', monospace; }
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; gap: 48px; }
+      .install-inner { grid-template-columns: 1fr; gap: 48px; }
+      .steps { grid-template-columns: 1fr; }
+      h1 { font-size: 38px; }
+      nav { padding: 0 20px; }
+      .nav-center { display: none; }
+      footer { flex-direction: column; gap: 16px; text-align: center; padding: 24px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="nav-logo" style="font-size:26px; font-weight:900; letter-spacing:-1px;">Orches</a>
+  <div class="nav-center">
+    <a href="#how">How it works</a>
+    <a href="#checks">Checks</a>
+    <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank">GitHub</a>
+  </div>
+  <div class="nav-right">
+    <a href="https://marketplace.visualstudio.com/items?itemName=Orches.deploycheck-vscode" target="_blank" class="btn-ghost">VS Code</a>
+    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-dark">Install →</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="hero-left">
+    <div class="hero-badge">safelaunch v1.0.12 — now with git hook support</div>
+    <h1>Ship without<br>breaking production.</h1>
+    <p class="hero-desc">Validate your entire environment before every push. Catch missing variables, wrong Node versions, prefix issues, and dependency drift automatically.</p>
+    <div class="hero-actions">
+      <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-primary">Get started free</a>
+      <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank" class="btn-outline">View on GitHub →</a>
+    </div>
+    <div class="hero-meta">
+      <div class="meta-item"><span class="meta-num">1k+</span><span class="meta-label">npm installs</span></div>
+      <div class="meta-item"><span class="meta-num">100+</span><span class="meta-label">VS Code installs</span></div>
+      <div class="meta-item"><span class="meta-num">11</span><span class="meta-label">checks</span></div>
+    </div>
+  </div>
+  <div class="terminal">
+    <div class="terminal-header">
+      <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+      <span class="t-title">safelaunch validate</span>
+    </div>
+    <div class="terminal-body">
+      <div><span class="t-prompt">$ </span><span class="t-cmd">safelaunch validate</span></div>
+      <div><span class="t-info">Running safelaunch...</span></div>
+      <div><span class="t-info">project type: Next.js</span></div>
+      <br>
+      <div><span class="t-warn">⚠  RUNTIME MISMATCH</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;required: <span class="t-key">18</span> &nbsp;actual: <span class="t-key">20</span></span></div>
+      <br>
+      <div><span class="t-warn">⚠  ENV FILE PRIORITY (1 found)</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">DATABASE_URL</span> in .env + .env.local</span></div>
+      <br>
+      <div><span class="t-err">✗  MISSING VARIABLES (2 found)</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">REDIS_URL</span> &nbsp;&nbsp;&nbsp;required, missing</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">STRIPE_KEY</span> &nbsp;required, missing</span></div>
+      <br>
+      <div><span class="t-ok">✓  PASSING (4)</span></div>
+      <br>
+      <div><span class="t-err">Environment not ready. Push blocked.</span></div>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="how">
+  <div class="section-tag">How it works</div>
+  <h2 class="section-title">Three commands.<br>Zero broken deploys.</h2>
+  <p class="section-sub">Set up in under a minute. Protects every push after that.</p>
+  <div class="steps">
+    <div class="step">
+      <div class="step-num">STEP 01</div>
+      <div class="step-title" style="color:#2563eb;">Generate your contract</div>
+      <div class="step-desc">Scans your entire codebase and generates env.manifest.json, the single source of truth for every variable your app needs.</div>
+      <span class="step-cmd">safelaunch init</span>
+    </div>
+    <div class="step">
+      <div class="step-num">STEP 02</div>
+      <div class="step-title" style="color:#16a34a;">Validate your environment</div>
+      <div class="step-desc">Runs 11 checks against your actual environment. Catches everything that will break production before it gets there.</div>
+      <span class="step-cmd">safelaunch validate</span>
+    </div>
+    <div class="step">
+      <div class="step-num">STEP 03</div>
+      <div class="step-title" style="color:#d97706;">Automate it forever</div>
+      <div class="step-desc">Install the git hook once. Validation runs automatically before every push. Bad environments never reach production again.</div>
+      <span class="step-cmd">safelaunch hook install</span>
+    </div>
+  </div>
+</section>
+
+<div class="divider"></div>
+
+<section class="section" id="checks">
+  <div class="section-tag">What we catch</div>
+  <h2 class="section-title">11 checks.<br>Zero surprises.</h2>
+  <p class="section-sub">Every failure mode between your local environment and production.</p>
+  <div class="checks-grid">
+    <div class="check"><div class="check-header"><div class="check-icon icon-red">✗</div><div class="check-name" style="color:#dc2626;">Missing variables</div></div><div class="check-desc">Required variables in your manifest that are completely absent from .env.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-red">✗</div><div class="check-name" style="color:#dc2626;">Empty variables</div></div><div class="check-desc">Variables present but with no value. Your app starts then breaks silently.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#d97706;">Runtime mismatch</div></div><div class="check-desc">Local Node version doesn't match what your project requires to run.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#d97706;">Duplicate variables</div></div><div class="check-desc">Same key defined twice in .env. The last one wins silently.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-red">✗</div><div class="check-name" style="color:#dc2626;">Dependencies not installed</div></div><div class="check-desc">node_modules missing entirely. Caught before it becomes a production error.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#d97706;">Dependency drift</div></div><div class="check-desc">Package listed in package.json but not installed in node_modules.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#d97706;">.env vs .env.example</div></div><div class="check-desc">Variables in .env.example that are missing from your actual .env file.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#2563eb;">VITE_ prefix</div></div><div class="check-desc">Variables without VITE_ prefix are invisible to the browser in Vite projects.</div><span class="check-tag">vite</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#2563eb;">REACT_APP_ prefix</div></div><div class="check-desc">Variables without REACT_APP_ prefix won't reach your CRA frontend.</div><span class="check-tag">create react app</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#2563eb;">NEXT_PUBLIC_ awareness</div></div><div class="check-desc">Flags variables intended for client-side use in Next.js projects.</div><span class="check-tag">next.js</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#16a34a;">.env file priority</div></div><div class="check-desc">.env.local overrides .env silently. Warns when the same key exists in both.</div><span class="check-tag">next.js</span></div>
+  </div>
+</section>
+
+<div class="install-section">
+  <div class="install-inner">
+    <div class="install-left">
+      <h2>Start in 30 seconds.</h2>
+      <p>Free forever. Open source. Works with every JavaScript project. No account required.</p>
+      <div class="install-box">
+        <span class="install-cmd">npm install -g safelaunch</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('npm install -g safelaunch'); this.textContent='copied!'; setTimeout(() => this.textContent='copy', 2000)">copy</button>
+      </div>
+      <div class="install-links">
+        <a href="https://marketplace.visualstudio.com/items?itemName=Orches.deploycheck-vscode" target="_blank">VS Code Extension →</a>
+        <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank">GitHub →</a>
+        <a href="https://www.npmjs.com/package/safelaunch" target="_blank">npm →</a>
+      </div>
+    </div>
+    <div class="frameworks">
+      <div class="framework"><div class="fw-icon">⚡</div><div><div class="fw-name">Vite</div><div class="fw-desc">VITE_ prefix checks + import.meta.env scanning</div></div></div>
+      <div class="framework"><div class="fw-icon">▲</div><div><div class="fw-name">Next.js</div><div class="fw-desc">NEXT_PUBLIC_ awareness + .env priority conflicts</div></div></div>
+      <div class="framework"><div class="fw-icon">⚛</div><div><div class="fw-name">Create React App</div><div class="fw-desc">REACT_APP_ prefix validation + env scanning</div></div></div>
+      <div class="framework"><div class="fw-icon">🟩</div><div><div class="fw-name">Node.js</div><div class="fw-desc">Full process.env scanning + runtime checks</div></div></div>
+    </div>
+  </div>
+</div>
+
+<div class="cta">
+  <h2>Never debug a broken environment again.</h2>
+  <p>safelaunch catches it before the push. Every time.</p>
+  <div class="cta-actions">
+    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-primary">Install safelaunch →</a>
+    <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank" class="btn-outline">View source</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-logo">Orches</div>
+  <ul class="footer-links">
+    <li><a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank">GitHub</a></li>
+    <li><a href="https://www.npmjs.com/package/safelaunch" target="_blank">npm</a></li>
+    <li><a href="https://marketplace.visualstudio.com/items?itemName=Orches.deploycheck-vscode" target="_blank">VS Code</a></li>
+    <li><a href="https://twitter.com/karthiced" target="_blank">Twitter</a></li>
+  </ul>
+  <div class="footer-copy">© 2026 Orches</div>
+</footer>
+
+</body>
+</html>
