@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Orches — The Backend Cloud</title>
+  <title>Orches — Ship Without Breaking Production</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
@@ -23,13 +23,14 @@
       --red: #dc2626;
       --yellow: #d97706;
       --yellow-bg: #fffbeb;
+      --blue: #2563eb;
       --code-bg: #f5f5f5;
     }
     * { margin: 0; padding: 0; box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { background: var(--bg); color: var(--text); font-family: 'Inter', sans-serif; font-size: 15px; line-height: 1.6; -webkit-font-smoothing: antialiased; }
     nav { position: fixed; top: 0; left: 0; right: 0; z-index: 100; height: 60px; display: flex; align-items: center; justify-content: space-between; padding: 0 40px; background: rgba(255,255,255,0.85); backdrop-filter: blur(12px); border-bottom: 1px solid var(--border); }
-    .nav-logo { font-size: 15px; font-weight: 700; letter-spacing: -0.3px; color: var(--text); text-decoration: none; }
+    .nav-logo { font-size: 22px; font-weight: 900; letter-spacing: -1px; color: var(--text); text-decoration: none; }
     .nav-center { display: flex; gap: 4px; }
     .nav-center a { color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 500; padding: 6px 12px; border-radius: 6px; transition: all 0.15s; }
     .nav-center a:hover { color: var(--text); background: var(--bg2); }
@@ -48,10 +49,6 @@
     .btn-primary:hover { opacity: 0.8; }
     .btn-outline { background: var(--bg); color: var(--text); padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; border: 1px solid var(--border-dark); transition: background 0.15s; }
     .btn-outline:hover { background: var(--bg2); }
-    .hero-meta { display: flex; gap: 28px; margin-top: 32px; }
-    .meta-item { display: flex; flex-direction: column; }
-    .meta-num { font-size: 22px; font-weight: 700; letter-spacing: -0.5px; }
-    .meta-label { font-size: 12px; color: var(--subtle); font-weight: 500; margin-top: 2px; }
     .terminal { background: #0a0a0a; border-radius: 12px; overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,0.15); }
     .terminal-header { display: flex; align-items: center; gap: 6px; padding: 12px 16px; background: #141414; border-bottom: 1px solid #262626; }
     .dot { width: 11px; height: 11px; border-radius: 50%; }
@@ -60,17 +57,28 @@
     .terminal-body { padding: 22px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; }
     .t-prompt { color: #525252; } .t-cmd { color: #e5e5e5; } .t-info { color: #737373; }
     .t-warn { color: #f59e0b; } .t-err { color: #f87171; } .t-ok { color: #4ade80; } .t-key { color: #93c5fd; }
+    .t-fatal { color: #f87171; font-weight: 600; }
+    .scan-banner { background: #0a0a0a; border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; padding: 60px 40px; }
+    .scan-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .scan-left h2 { font-size: 36px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px; color: #fff; }
+    .scan-left p { color: #737373; font-size: 15px; line-height: 1.65; margin-bottom: 28px; }
+    .scan-cmd-box { display: flex; align-items: center; justify-content: space-between; background: #141414; border: 1px solid #262626; border-radius: 8px; padding: 14px 18px; margin-bottom: 12px; }
+    .scan-cmd { font-family: 'JetBrains Mono', monospace; font-size: 14px; color: #4ade80; font-weight: 500; }
+    .scan-copy { font-family: 'Inter', sans-serif; font-size: 12px; font-weight: 600; color: #525252; background: #1a1a1a; border: 1px solid #262626; padding: 4px 10px; border-radius: 5px; cursor: pointer; transition: all 0.15s; }
+    .scan-copy:hover { color: #e5e5e5; }
+    .scan-note { font-size: 13px; color: #525252; font-family: 'JetBrains Mono', monospace; }
     .divider { height: 1px; background: var(--border); max-width: 1100px; margin: 0 auto; }
     .section { max-width: 1100px; margin: 0 auto; padding: 80px 40px; }
     .section-tag { font-size: 12px; font-weight: 600; color: var(--subtle); letter-spacing: 0.8px; text-transform: uppercase; margin-bottom: 12px; }
     .section-title { font-size: 36px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px; }
     .section-sub { font-size: 16px; color: var(--muted); max-width: 480px; line-height: 1.6; font-weight: 400; margin-bottom: 52px; }
-    .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
-    .step { background: var(--bg); padding: 32px 28px; }
+    .steps { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
+    .step { background: var(--bg); padding: 32px 28px; display: flex; flex-direction: column; }
     .step-num { font-family: 'JetBrains Mono', monospace; font-size: 11px; color: var(--subtle); font-weight: 500; margin-bottom: 20px; letter-spacing: 1px; }
     .step-title { font-size: 16px; font-weight: 600; margin-bottom: 8px; letter-spacing: -0.3px; }
-    .step-desc { font-size: 14px; color: var(--muted); line-height: 1.65; font-weight: 400; margin-bottom: 20px; }
-    .step-cmd { display: inline-block; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); background: var(--code-bg); padding: 6px 10px; border-radius: 6px; border: 1px solid var(--border); }
+    .step-desc { font-size: 14px; color: var(--muted); line-height: 1.65; font-weight: 400; margin-bottom: 20px; flex: 1; }
+    .step-cmd { display: block; font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--text); background: var(--code-bg); padding: 10px 14px; border-radius: 6px; border: 1px solid var(--border); margin-top: auto; }
+    .step-scan .step-cmd { background: #0a0a0a; color: #4ade80; border-color: #262626; }
     .checks-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 1px; background: var(--border); border: 1px solid var(--border); border-radius: 12px; overflow: hidden; }
     .check { background: var(--bg); padding: 24px; transition: background 0.15s; }
     .check:hover { background: var(--bg2); }
@@ -97,6 +105,10 @@
     .fw-icon { font-size: 20px; line-height: 1; margin-top: 2px; }
     .fw-name { font-size: 14px; font-weight: 600; margin-bottom: 3px; }
     .fw-desc { font-size: 12px; color: var(--muted); line-height: 1.5; }
+    .privacy-bar { max-width: 1100px; margin: 0 auto; padding: 0 40px 60px; }
+    .privacy-inner { background: var(--green-bg); border: 1px solid var(--green-border); border-radius: 10px; padding: 20px 24px; display: flex; align-items: center; gap: 12px; }
+    .privacy-icon { font-size: 18px; }
+    .privacy-text { font-size: 14px; color: var(--green); font-weight: 500; }
     .cta { text-align: center; padding: 100px 40px; max-width: 580px; margin: 0 auto; }
     .cta h2 { font-size: 44px; font-weight: 700; letter-spacing: -2px; line-height: 1.05; margin-bottom: 16px; }
     .cta p { color: var(--muted); font-size: 16px; margin-bottom: 36px; line-height: 1.6; }
@@ -110,6 +122,7 @@
     @media (max-width: 900px) {
       .hero { grid-template-columns: 1fr; gap: 48px; }
       .install-inner { grid-template-columns: 1fr; gap: 48px; }
+      .scan-inner { grid-template-columns: 1fr; gap: 48px; }
       .steps { grid-template-columns: 1fr; }
       h1 { font-size: 38px; }
       nav { padding: 0 20px; }
@@ -119,9 +132,8 @@
   </style>
 </head>
 <body>
-
 <nav>
-  <a href="#" class="nav-logo" style="font-size:26px; font-weight:900; letter-spacing:-1px;">Orches</a>
+  <a href="#" class="nav-logo">Orches</a>
   <div class="nav-center">
     <a href="#how">How it works</a>
     <a href="#checks">Checks</a>
@@ -132,60 +144,94 @@
     <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-dark">Install →</a>
   </div>
 </nav>
-
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-badge">safelaunch v1.0.12 — now with git hook support</div>
+    <div class="hero-badge">safelaunch v1.0.17 — now with zero-setup scan</div>
     <h1>Ship without<br>breaking production.</h1>
-    <p class="hero-desc">Validate your entire environment before every push. Catch missing variables, wrong Node versions, prefix issues, and dependency drift automatically.</p>
+    <p class="hero-desc">One command tells you exactly what would break your next deploy. No setup. No config. Just run it.</p>
     <div class="hero-actions">
       <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-primary">Get started free</a>
       <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank" class="btn-outline">View on GitHub →</a>
-    </div>
-    <div class="hero-meta">
-      <div class="meta-item"><span class="meta-num">1k+</span><span class="meta-label">npm installs</span></div>
-      <div class="meta-item"><span class="meta-num">100+</span><span class="meta-label">VS Code installs</span></div>
-      <div class="meta-item"><span class="meta-num">11</span><span class="meta-label">checks</span></div>
     </div>
   </div>
   <div class="terminal">
     <div class="terminal-header">
       <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-      <span class="t-title">safelaunch validate</span>
+      <span class="t-title">npx safelaunch scan</span>
     </div>
     <div class="terminal-body">
-      <div><span class="t-prompt">$ </span><span class="t-cmd">safelaunch validate</span></div>
-      <div><span class="t-info">Running safelaunch...</span></div>
-      <div><span class="t-info">project type: Next.js</span></div>
+      <div><span class="t-prompt">$ </span><span class="t-cmd">npx safelaunch scan</span></div>
+      <div><span class="t-info">Scanning your project...</span></div>
       <br>
-      <div><span class="t-warn">⚠  RUNTIME MISMATCH</span></div>
-      <div><span class="t-info">&nbsp;&nbsp;&nbsp;required: <span class="t-key">18</span> &nbsp;actual: <span class="t-key">20</span></span></div>
+      <div><span class="t-info">Detected: <span style="color:#e5e5e5;">Next.js</span></span></div>
+      <div><span class="t-info">Found 8 env variables in your codebase</span></div>
       <br>
-      <div><span class="t-warn">⚠  ENV FILE PRIORITY (1 found)</span></div>
-      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">DATABASE_URL</span> in .env + .env.local</span></div>
+      <div><span class="t-warn">⚠  DUPLICATE VARIABLES (1 found)</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">DATABASE_URL</span> defined more than once</span></div>
       <br>
       <div><span class="t-err">✗  MISSING VARIABLES (2 found)</span></div>
-      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">REDIS_URL</span> &nbsp;&nbsp;&nbsp;required, missing</span></div>
-      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">STRIPE_KEY</span> &nbsp;required, missing</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">NEXTAUTH_SECRET</span> &nbsp;missing from .env</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">STRIPE_SECRET_KEY</span> missing from .env</span></div>
       <br>
-      <div><span class="t-ok">✓  PASSING (4)</span></div>
+      <div><span class="t-ok">✓  PASSING (5)</span></div>
       <br>
-      <div><span class="t-err">Environment not ready. Push blocked.</span></div>
+      <div><span class="t-fatal">Your next deploy would have failed.</span></div>
+      <br>
+      <div><span class="t-info">Run safelaunch init to lock this in permanently.</span></div>
     </div>
   </div>
 </section>
-
 <div class="divider"></div>
-
+<div class="scan-banner">
+  <div class="scan-inner">
+    <div class="scan-left">
+      <h2>Try it right now.<br>Zero setup.</h2>
+      <p>No installation required. Run it in any JavaScript project and find out exactly what would break your next deploy in seconds.</p>
+      <div class="scan-cmd-box">
+        <span class="scan-cmd">npx safelaunch scan</span>
+        <button class="scan-copy" onclick="navigator.clipboard.writeText('npx safelaunch scan'); this.textContent='copied!'; setTimeout(() => this.textContent='copy', 2000)">copy</button>
+      </div>
+      <div class="scan-note">works with Node.js, Next.js, Vite, and Create React App</div>
+    </div>
+    <div class="terminal">
+      <div class="terminal-header">
+        <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
+        <span class="t-title">~/my-vite-app</span>
+      </div>
+      <div class="terminal-body">
+        <div><span class="t-prompt">$ </span><span class="t-cmd">npx safelaunch scan</span></div>
+        <div><span class="t-info">Scanning your project...</span></div>
+        <br>
+        <div><span class="t-info">Detected: <span style="color:#e5e5e5;">Vite</span></span></div>
+        <div><span class="t-info">Found 5 env variables in your codebase</span></div>
+        <br>
+        <div><span class="t-warn">⚠  PREFIX WARNINGS (2 found)</span></div>
+        <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">API_URL</span> &nbsp;&nbsp;missing VITE_ prefix</span></div>
+        <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">AUTH_TOKEN</span> missing VITE_ prefix</span></div>
+        <br>
+        <div><span class="t-ok">✓  PASSING (3)</span></div>
+        <br>
+        <div><span class="t-fatal">Your next deploy would have failed.</span></div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="divider"></div>
 <section class="section" id="how">
   <div class="section-tag">How it works</div>
-  <h2 class="section-title">Three commands.<br>Zero broken deploys.</h2>
-  <p class="section-sub">Set up in under a minute. Protects every push after that.</p>
+  <h2 class="section-title">Four steps.<br>Zero broken deploys.</h2>
+  <p class="section-sub">Start with one command. Lock it in for every push after that.</p>
   <div class="steps">
+    <div class="step step-scan">
+      <div class="step-num">STEP 00</div>
+      <div class="step-title" style="color:#16a34a;">Scan instantly</div>
+      <div class="step-desc">Zero setup. Run it in any JavaScript project right now. Tells you exactly what would break your next deploy.</div>
+      <span class="step-cmd">npx safelaunch scan</span>
+    </div>
     <div class="step">
       <div class="step-num">STEP 01</div>
       <div class="step-title" style="color:#2563eb;">Generate your contract</div>
-      <div class="step-desc">Scans your entire codebase and generates env.manifest.json, the single source of truth for every variable your app needs.</div>
+      <div class="step-desc">Scans your entire codebase and generates env.manifest.json — the single source of truth for every variable your app needs.</div>
       <span class="step-cmd">safelaunch init</span>
     </div>
     <div class="step">
@@ -202,9 +248,7 @@
     </div>
   </div>
 </section>
-
 <div class="divider"></div>
-
 <section class="section" id="checks">
   <div class="section-tag">What we catch</div>
   <h2 class="section-title">11 checks.<br>Zero surprises.</h2>
@@ -223,7 +267,6 @@
     <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#16a34a;">.env file priority</div></div><div class="check-desc">.env.local overrides .env silently. Warns when the same key exists in both.</div><span class="check-tag">next.js</span></div>
   </div>
 </section>
-
 <div class="install-section">
   <div class="install-inner">
     <div class="install-left">
@@ -247,7 +290,13 @@
     </div>
   </div>
 </div>
-
+<div class="privacy-bar">
+  <div style="height:40px;"></div>
+  <div class="privacy-inner">
+    <span class="privacy-icon">🔒</span>
+    <span class="privacy-text">safelaunch runs entirely on your machine. It never sends your environment variables, secrets, or project data to external servers. Your .env files stay local. Always.</span>
+  </div>
+</div>
 <div class="cta">
   <h2>Never debug a broken environment again.</h2>
   <p>safelaunch catches it before the push. Every time.</p>
@@ -256,7 +305,6 @@
     <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank" class="btn-outline">View source</a>
   </div>
 </div>
-
 <footer>
   <div class="footer-logo">Orches</div>
   <ul class="footer-links">
@@ -267,6 +315,5 @@
   </ul>
   <div class="footer-copy">© 2026 Orches</div>
 </footer>
-
 </body>
 </html>
