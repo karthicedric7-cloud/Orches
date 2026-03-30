@@ -39,10 +39,10 @@
     .btn-ghost:hover { color: var(--text); border-color: var(--border-dark); }
     .btn-dark { color: #fff; background: var(--text); text-decoration: none; font-size: 14px; font-weight: 600; padding: 7px 16px; border-radius: 7px; transition: opacity 0.15s; }
     .btn-dark:hover { opacity: 0.82; }
-    .hero { padding: 140px 40px 100px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
+    .hero { padding: 120px 40px 80px; max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; }
     .hero-badge { display: inline-flex; align-items: center; gap: 6px; background: var(--green-bg); border: 1px solid var(--green-border); color: var(--green); padding: 4px 12px; border-radius: 100px; font-size: 12px; font-weight: 600; margin-bottom: 28px; }
     .hero-badge::before { content: ''; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
-    h1 { font-size: 52px; font-weight: 700; letter-spacing: -2.5px; line-height: 1.05; margin-bottom: 20px; }
+    h1 { font-size: 44px; font-weight: 700; letter-spacing: -2px; line-height: 1.08; margin-bottom: 20px; }
     .hero-desc { font-size: 17px; color: var(--muted); line-height: 1.65; font-weight: 400; margin-bottom: 36px; max-width: 420px; }
     .hero-actions { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
     .btn-primary { background: var(--text); color: #fff; padding: 10px 22px; border-radius: 8px; font-size: 14px; font-weight: 600; text-decoration: none; transition: opacity 0.15s; }
@@ -54,10 +54,11 @@
     .dot { width: 11px; height: 11px; border-radius: 50%; }
     .dot-r { background: #ff5f57; } .dot-y { background: #febc2e; } .dot-g { background: #28c840; }
     .t-title { margin-left: 6px; font-family: 'JetBrains Mono', monospace; font-size: 11px; color: #525252; }
-    .terminal-body { padding: 22px; font-family: 'JetBrains Mono', monospace; font-size: 12.5px; line-height: 1.9; }
+    .terminal-body { padding: 16px 20px; font-family: 'JetBrains Mono', monospace; font-size: 11px; line-height: 1.7; }
     .t-prompt { color: #525252; } .t-cmd { color: #e5e5e5; } .t-info { color: #737373; }
     .t-warn { color: #f59e0b; } .t-err { color: #f87171; } .t-ok { color: #4ade80; } .t-key { color: #93c5fd; }
     .t-fatal { color: #f87171; font-weight: 600; }
+    .t-divider { color: #262626; }
     .scan-banner { background: #0a0a0a; border-top: 1px solid #1a1a1a; border-bottom: 1px solid #1a1a1a; padding: 60px 40px; }
     .scan-inner { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; }
     .scan-left h2 { font-size: 36px; font-weight: 700; letter-spacing: -1.5px; line-height: 1.1; margin-bottom: 12px; color: #fff; }
@@ -141,17 +142,17 @@
   </div>
   <div class="nav-right">
     <a href="https://marketplace.visualstudio.com/items?itemName=Orches.deploycheck-vscode" target="_blank" class="btn-ghost">VS Code</a>
-    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-dark">Install →</a>
+    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-dark">Install &rarr;</a>
   </div>
 </nav>
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-badge">safelaunch v1.0.17 — now with zero-setup scan</div>
-    <h1>Ship without<br>breaking production.</h1>
+    <div class="hero-badge">safelaunch v1.0.21 &mdash; complete pre-deploy coverage</div>
+    <h1>Your deploy is going to fail.<br>We tell you why before you push.</h1>
     <p class="hero-desc">One command tells you exactly what would break your next deploy. No setup. No config. Just run it.</p>
     <div class="hero-actions">
       <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-primary">Get started free</a>
-      <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank" class="btn-outline">View on GitHub →</a>
+      <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank" class="btn-outline">View on GitHub &rarr;</a>
     </div>
   </div>
   <div class="terminal">
@@ -162,22 +163,37 @@
     <div class="terminal-body">
       <div><span class="t-prompt">$ </span><span class="t-cmd">npx safelaunch scan</span></div>
       <div><span class="t-info">Scanning your project...</span></div>
-      <br>
       <div><span class="t-info">Detected: <span style="color:#e5e5e5;">Next.js</span></span></div>
-      <div><span class="t-info">Found 8 env variables in your codebase</span></div>
       <br>
-      <div><span class="t-warn">⚠  DUPLICATE VARIABLES (1 found)</span></div>
-      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">DATABASE_URL</span> defined more than once</span></div>
+      <div><span class="t-err">&#128680; Safelaunch Scan Report</span></div>
       <br>
-      <div><span class="t-err">✗  MISSING VARIABLES (2 found)</span></div>
-      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">NEXTAUTH_SECRET</span> &nbsp;missing from .env</span></div>
-      <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">STRIPE_SECRET_KEY</span> missing from .env</span></div>
+      <div><span style="color:#e5e5e5;">This project is NOT safe to deploy</span></div>
       <br>
-      <div><span class="t-ok">✓  PASSING (5)</span></div>
+      <div><span class="t-info">3 issues found</span></div>
+      <div><span class="t-info">2 critical &middot; 1 warning</span></div>
       <br>
-      <div><span class="t-fatal">Your next deploy would have failed.</span></div>
+      <div><span class="t-divider">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</span></div>
       <br>
-      <div><span class="t-info">Run safelaunch init to lock this in permanently.</span></div>
+      <div><span class="t-err">&#128680; CRITICAL (will break your app)</span></div>
+      <br>
+      <div><span style="color:#e5e5e5;">1. DATABASE_URL is missing</span></div>
+      <br>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;Impact:</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;Your app cannot use DATABASE_URL</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;&rarr; Will crash or behave incorrectly</span></div>
+      <br>
+      <div><span class="t-divider">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</span></div>
+      <br>
+      <div><span class="t-warn">&#9888;&#65039;  WARNINGS (may cause issues)</span></div>
+      <br>
+      <div><span style="color:#e5e5e5;">2. .env is not in .gitignore</span></div>
+      <br>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;Impact:</span></div>
+      <div><span class="t-info">&nbsp;&nbsp;&nbsp;&rarr; One git add away from leaking secrets</span></div>
+      <br>
+      <div><span class="t-divider">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</span></div>
+      <br>
+      <div><span class="t-ok">&#10003; What's working (6 checks passed)</span></div>
     </div>
   </div>
 </section>
@@ -196,22 +212,34 @@
     <div class="terminal">
       <div class="terminal-header">
         <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-        <span class="t-title">~/my-vite-app</span>
+        <span class="t-title">~/my-app — all clear</span>
       </div>
       <div class="terminal-body">
         <div><span class="t-prompt">$ </span><span class="t-cmd">npx safelaunch scan</span></div>
         <div><span class="t-info">Scanning your project...</span></div>
-        <br>
         <div><span class="t-info">Detected: <span style="color:#e5e5e5;">Vite</span></span></div>
-        <div><span class="t-info">Found 5 env variables in your codebase</span></div>
         <br>
-        <div><span class="t-warn">⚠  PREFIX WARNINGS (2 found)</span></div>
-        <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">API_URL</span> &nbsp;&nbsp;missing VITE_ prefix</span></div>
-        <div><span class="t-info">&nbsp;&nbsp;&nbsp;<span class="t-key">AUTH_TOKEN</span> missing VITE_ prefix</span></div>
+        <div><span class="t-ok">&#127965;&#65039;  Safelaunch Scan Report</span></div>
         <br>
-        <div><span class="t-ok">✓  PASSING (3)</span></div>
+        <div><span style="color:#e5e5e5;">Your project is safe to deploy</span></div>
         <br>
-        <div><span class="t-fatal">Your next deploy would have failed.</span></div>
+        <div><span class="t-info">No issues found</span></div>
+        <br>
+        <div><span class="t-divider">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</span></div>
+        <br>
+        <div><span class="t-ok">&#10003; All checks passed</span></div>
+        <br>
+        <div><span class="t-info">- Environment file detected</span></div>
+        <div><span class="t-info">- No secrets in git</span></div>
+        <div><span class="t-info">- No hardcoded secrets found</span></div>
+        <div><span class="t-info">- Dependencies installed</span></div>
+        <div><span class="t-info">- No uncommitted changes</span></div>
+        <br>
+        <div><span class="t-divider">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</span></div>
+        <br>
+        <div><span class="t-ok">&#127881; You're good to go</span></div>
+        <br>
+        <div><span class="t-info">&nbsp;&nbsp;&nbsp;Deploy with confidence</span></div>
       </div>
     </div>
   </div>
@@ -231,13 +259,13 @@
     <div class="step">
       <div class="step-num">STEP 01</div>
       <div class="step-title" style="color:#2563eb;">Generate your contract</div>
-      <div class="step-desc">Scans your entire codebase and generates env.manifest.json — the single source of truth for every variable your app needs.</div>
+      <div class="step-desc">Scans your entire codebase and generates env.manifest.json &mdash; the single source of truth for every variable your app needs.</div>
       <span class="step-cmd">safelaunch init</span>
     </div>
     <div class="step">
       <div class="step-num">STEP 02</div>
       <div class="step-title" style="color:#16a34a;">Validate your environment</div>
-      <div class="step-desc">Runs 11 checks against your actual environment. Catches everything that will break production before it gets there.</div>
+      <div class="step-desc">Runs 16 checks against your actual environment. Catches everything that will break production before it gets there.</div>
       <span class="step-cmd">safelaunch validate</span>
     </div>
     <div class="step">
@@ -251,20 +279,25 @@
 <div class="divider"></div>
 <section class="section" id="checks">
   <div class="section-tag">What we catch</div>
-  <h2 class="section-title">11 checks.<br>Zero surprises.</h2>
+  <h2 class="section-title">16 checks.<br>Zero surprises.</h2>
   <p class="section-sub">Every failure mode between your local environment and production.</p>
   <div class="checks-grid">
-    <div class="check"><div class="check-header"><div class="check-icon icon-red">✗</div><div class="check-name" style="color:#dc2626;">Missing variables</div></div><div class="check-desc">Required variables in your manifest that are completely absent from .env.</div><span class="check-tag">all projects</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-red">✗</div><div class="check-name" style="color:#dc2626;">Empty variables</div></div><div class="check-desc">Variables present but with no value. Your app starts then breaks silently.</div><span class="check-tag">all projects</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#d97706;">Runtime mismatch</div></div><div class="check-desc">Local Node version doesn't match what your project requires to run.</div><span class="check-tag">all projects</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#d97706;">Duplicate variables</div></div><div class="check-desc">Same key defined twice in .env. The last one wins silently.</div><span class="check-tag">all projects</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-red">✗</div><div class="check-name" style="color:#dc2626;">Dependencies not installed</div></div><div class="check-desc">node_modules missing entirely. Caught before it becomes a production error.</div><span class="check-tag">all projects</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#d97706;">Dependency drift</div></div><div class="check-desc">Package listed in package.json but not installed in node_modules.</div><span class="check-tag">all projects</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#d97706;">.env vs .env.example</div></div><div class="check-desc">Variables in .env.example that are missing from your actual .env file.</div><span class="check-tag">all projects</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#2563eb;">VITE_ prefix</div></div><div class="check-desc">Variables without VITE_ prefix are invisible to the browser in Vite projects.</div><span class="check-tag">vite</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#2563eb;">REACT_APP_ prefix</div></div><div class="check-desc">Variables without REACT_APP_ prefix won't reach your CRA frontend.</div><span class="check-tag">create react app</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#2563eb;">NEXT_PUBLIC_ awareness</div></div><div class="check-desc">Flags variables intended for client-side use in Next.js projects.</div><span class="check-tag">next.js</span></div>
-    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">⚠</div><div class="check-name" style="color:#16a34a;">.env file priority</div></div><div class="check-desc">.env.local overrides .env silently. Warns when the same key exists in both.</div><span class="check-tag">next.js</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-red">&#10007;</div><div class="check-name" style="color:#dc2626;">Missing variables</div></div><div class="check-desc">Required variables that are completely absent from .env. Your app will crash.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-red">&#10007;</div><div class="check-name" style="color:#dc2626;">Empty variables</div></div><div class="check-desc">Variables present but with no value. Your app starts then breaks silently.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-red">&#10007;</div><div class="check-name" style="color:#dc2626;">.env committed to git</div></div><div class="check-desc">Your secrets are in your git history. Anyone with repo access can see them.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-red">&#10007;</div><div class="check-name" style="color:#dc2626;">Hardcoded secrets</div></div><div class="check-desc">API keys or tokens written directly in source files. Gets committed and exposed.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-red">&#10007;</div><div class="check-name" style="color:#dc2626;">Dependencies not installed</div></div><div class="check-desc">node_modules missing entirely. Your app will not start.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-red">&#10007;</div><div class="check-name" style="color:#dc2626;">Config file missing</div></div><div class="check-desc">next.config.js or vite.config.js missing. Your framework cannot build the project.</div><span class="check-tag">next.js &middot; vite</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#d97706;">Duplicate variables</div></div><div class="check-desc">Same key defined twice in .env. The last one wins silently.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#d97706;">Dependency drift</div></div><div class="check-desc">Package in package.json but not installed in node_modules.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#d97706;">Lockfile missing</div></div><div class="check-desc">No package-lock.json. npm install resolves different versions each time.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#d97706;">.env not in .gitignore</div></div><div class="check-desc">One git add away from committing your secrets to version history.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#d97706;">.env.example out of sync</div></div><div class="check-desc">Variables in .env missing from .env.example. Teammates won't know they exist.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#d97706;">Build script missing</div></div><div class="check-desc">No build script in package.json. Your deploy pipeline won't know how to build.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#d97706;">TypeScript errors</div></div><div class="check-desc">Type errors that will fail your CI build. Caught before you push.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#d97706;">Uncommitted changes</div></div><div class="check-desc">Changes that won't be included in your deploy. Deploy what you tested.</div><span class="check-tag">all projects</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#2563eb;">VITE_ prefix</div></div><div class="check-desc">Variables without VITE_ prefix are invisible to the browser in Vite projects.</div><span class="check-tag">vite</span></div>
+    <div class="check"><div class="check-header"><div class="check-icon icon-yellow">&#9888;</div><div class="check-name" style="color:#2563eb;">REACT_APP_ prefix</div></div><div class="check-desc">Variables without REACT_APP_ prefix won't reach your CRA frontend.</div><span class="check-tag">create react app</span></div>
   </div>
 </section>
 <div class="install-section">
@@ -277,23 +310,23 @@
         <button class="copy-btn" onclick="navigator.clipboard.writeText('npm install -g safelaunch'); this.textContent='copied!'; setTimeout(() => this.textContent='copy', 2000)">copy</button>
       </div>
       <div class="install-links">
-        <a href="https://marketplace.visualstudio.com/items?itemName=Orches.deploycheck-vscode" target="_blank">VS Code Extension →</a>
-        <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank">GitHub →</a>
-        <a href="https://www.npmjs.com/package/safelaunch" target="_blank">npm →</a>
+        <a href="https://marketplace.visualstudio.com/items?itemName=Orches.deploycheck-vscode" target="_blank">VS Code Extension &rarr;</a>
+        <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank">GitHub &rarr;</a>
+        <a href="https://www.npmjs.com/package/safelaunch" target="_blank">npm &rarr;</a>
       </div>
     </div>
     <div class="frameworks">
-      <div class="framework"><div class="fw-icon">⚡</div><div><div class="fw-name">Vite</div><div class="fw-desc">VITE_ prefix checks + import.meta.env scanning</div></div></div>
-      <div class="framework"><div class="fw-icon">▲</div><div><div class="fw-name">Next.js</div><div class="fw-desc">NEXT_PUBLIC_ awareness + .env priority conflicts</div></div></div>
-      <div class="framework"><div class="fw-icon">⚛</div><div><div class="fw-name">Create React App</div><div class="fw-desc">REACT_APP_ prefix validation + env scanning</div></div></div>
-      <div class="framework"><div class="fw-icon">🟩</div><div><div class="fw-name">Node.js</div><div class="fw-desc">Full process.env scanning + runtime checks</div></div></div>
+      <div class="framework"><div class="fw-icon">&#9889;</div><div><div class="fw-name">Vite</div><div class="fw-desc">VITE_ prefix checks + import.meta.env scanning</div></div></div>
+      <div class="framework"><div class="fw-icon">&#9650;</div><div><div class="fw-name">Next.js</div><div class="fw-desc">NEXT_PUBLIC_ awareness + .env priority conflicts</div></div></div>
+      <div class="framework"><div class="fw-icon">&#9883;</div><div><div class="fw-name">Create React App</div><div class="fw-desc">REACT_APP_ prefix validation + env scanning</div></div></div>
+      <div class="framework"><div class="fw-icon">&#129001;</div><div><div class="fw-name">Node.js</div><div class="fw-desc">Full process.env scanning + runtime checks</div></div></div>
     </div>
   </div>
 </div>
 <div class="privacy-bar">
   <div style="height:40px;"></div>
   <div class="privacy-inner">
-    <span class="privacy-icon">🔒</span>
+    <span class="privacy-icon">&#128274;</span>
     <span class="privacy-text">safelaunch runs entirely on your machine. It never sends your environment variables, secrets, or project data to external servers. Your .env files stay local. Always.</span>
   </div>
 </div>
@@ -301,7 +334,7 @@
   <h2>Never debug a broken environment again.</h2>
   <p>safelaunch catches it before the push. Every time.</p>
   <div class="cta-actions">
-    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-primary">Install safelaunch →</a>
+    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-primary">Install safelaunch &rarr;</a>
     <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank" class="btn-outline">View source</a>
   </div>
 </div>
@@ -313,7 +346,7 @@
     <li><a href="https://marketplace.visualstudio.com/items?itemName=Orches.deploycheck-vscode" target="_blank">VS Code</a></li>
     <li><a href="https://twitter.com/karthiced" target="_blank">Twitter</a></li>
   </ul>
-  <div class="footer-copy">© 2026 Orches</div>
+  <div class="footer-copy">&copy; 2026 Orches</div>
 </footer>
 </body>
 </html>
