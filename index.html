@@ -145,20 +145,20 @@
   </div>
   <div class="nav-right">
     <a href="https://marketplace.visualstudio.com/items?itemName=Orches.deploycheck-vscode" target="_blank" class="btn-ghost">VS Code</a>
-    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-dark">Install &rarr;</a>
+    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-dark">Run setup &rarr;</a>
   </div>
 </nav>
 <section class="hero">
   <div class="hero-left">
-    <div class="hero-badge">safelaunch v1.0.21 &mdash; complete pre-deploy coverage</div>
+    <div class="hero-badge">safelaunch v1.0.23 &mdash; one command to protect your deploys</div>
     <h1>Your deploy is going to fail.<br>We tell you why before you push.</h1>
-    <p class="hero-desc">One command tells you exactly what would break your next deploy. No setup. No config. Just run it.</p>
+    <p class="hero-desc">One command scans your project, locks your environment, and blocks bad deploys forever. No setup. No config. Just run it.</p>
     <div class="hero-actions">
       <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-primary">Get started free</a>
       <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank" class="btn-outline">View on GitHub &rarr;</a>
     </div>
     <div class="hero-stats">
-      <div><div class="hero-stat-num">2,100+</div><div class="hero-stat-label">npm installs</div></div>
+      <div><div class="hero-stat-num">2,500+</div><div class="hero-stat-label">npm installs</div></div>
       <div><div class="hero-stat-num">115+</div><div class="hero-stat-label">VS Code installs</div></div>
       <div><div class="hero-stat-num">16</div><div class="hero-stat-label">checks</div></div>
     </div>
@@ -166,10 +166,10 @@
   <div class="terminal">
     <div class="terminal-header">
       <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-      <span class="t-title">npx safelaunch scan</span>
+      <span class="t-title">npx safelaunch setup</span>
     </div>
     <div class="terminal-body">
-      <div><span class="t-prompt">$ </span><span class="t-cmd">npx safelaunch scan</span></div>
+      <div><span class="t-prompt">$ </span><span class="t-cmd">npx safelaunch setup</span></div>
       <div><span class="t-info">Scanning your project...</span></div>
       <div><span class="t-info">Detected: <span style="color:#e5e5e5;">Next.js</span></span></div>
       <br>
@@ -209,45 +209,37 @@
 <div class="scan-banner">
   <div class="scan-inner">
     <div class="scan-left">
-      <h2>Try it right now.<br>Zero setup.</h2>
-      <p>No installation required. Run it in any JavaScript project and find out exactly what would break your next deploy in seconds.</p>
+      <h2>Get protected in<br>one command.</h2>
+      <p>No installation required. Run it in any JavaScript project. Scans for issues, locks your config, and installs a git hook that blocks bad deploys automatically.</p>
       <div class="scan-cmd-box">
-        <span class="scan-cmd">npx safelaunch scan</span>
-        <button class="scan-copy" onclick="navigator.clipboard.writeText('npx safelaunch scan'); this.textContent='copied!'; setTimeout(() => this.textContent='copy', 2000)">copy</button>
+        <span class="scan-cmd">npx safelaunch setup</span>
+        <button class="scan-copy" onclick="navigator.clipboard.writeText('npx safelaunch setup'); this.textContent='copied!'; setTimeout(() => this.textContent='copy', 2000)">copy</button>
       </div>
       <div class="scan-note">works with Node.js, Next.js, Vite, and Create React App</div>
     </div>
     <div class="terminal">
       <div class="terminal-header">
         <div class="dot dot-r"></div><div class="dot dot-y"></div><div class="dot dot-g"></div>
-        <span class="t-title">~/my-app — all clear</span>
+        <span class="t-title">~/my-app &mdash; protected</span>
       </div>
       <div class="terminal-body">
-        <div><span class="t-prompt">$ </span><span class="t-cmd">npx safelaunch scan</span></div>
-        <div><span class="t-info">Scanning your project...</span></div>
+        <div><span class="t-prompt">$ </span><span class="t-cmd">npx safelaunch setup</span></div>
+        <div><span class="t-info">Running safelaunch setup...</span></div>
         <div><span class="t-info">Detected: <span style="color:#e5e5e5;">Vite</span></span></div>
         <br>
-        <div><span class="t-ok">&#127965;&#65039;  Safelaunch Scan Report</span></div>
-        <br>
-        <div><span style="color:#e5e5e5;">Your project is safe to deploy</span></div>
-        <br>
-        <div><span class="t-info">No issues found</span></div>
+        <div><span class="t-ok">&#10003; All checks passed &mdash; setting up...</span></div>
         <br>
         <div><span class="t-divider">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</span></div>
         <br>
-        <div><span class="t-ok">&#10003; All checks passed</span></div>
-        <br>
-        <div><span class="t-info">- Environment file detected</span></div>
-        <div><span class="t-info">- No secrets in git</span></div>
-        <div><span class="t-info">- No hardcoded secrets found</span></div>
-        <div><span class="t-info">- Dependencies installed</span></div>
-        <div><span class="t-info">- No uncommitted changes</span></div>
+        <div><span class="t-info">env.manifest.json &nbsp;&nbsp; <span class="t-ok">&#10003; generated</span></span></div>
+        <div><span class="t-info">git hook &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; <span class="t-ok">&#10003; installed</span></span></div>
         <br>
         <div><span class="t-divider">&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;</span></div>
         <br>
-        <div><span class="t-ok">&#127881; You're good to go</span></div>
+        <div><span class="t-ok">&#127965;&#65039;  You're protected</span></div>
         <br>
-        <div><span class="t-info">&nbsp;&nbsp;&nbsp;Deploy with confidence</span></div>
+        <div><span class="t-info">&nbsp;&nbsp; safelaunch validates your env</span></div>
+        <div><span class="t-info">&nbsp;&nbsp; before every git push.</span></div>
       </div>
     </div>
   </div>
@@ -255,14 +247,14 @@
 <div class="divider"></div>
 <section class="section" id="how">
   <div class="section-tag">How it works</div>
-  <h2 class="section-title">Four steps.<br>Zero broken deploys.</h2>
-  <p class="section-sub">Start with one command. Lock it in for every push after that.</p>
+  <h2 class="section-title">One command.<br>Zero broken deploys.</h2>
+  <p class="section-sub">Run setup once. safelaunch handles everything else automatically.</p>
   <div class="steps">
     <div class="step step-scan">
       <div class="step-num">STEP 00</div>
-      <div class="step-title" style="color:#16a34a;">Scan instantly</div>
-      <div class="step-desc">Zero setup. Run it in any JavaScript project right now. Tells you exactly what would break your next deploy.</div>
-      <span class="step-cmd">npx safelaunch scan</span>
+      <div class="step-title" style="color:#16a34a;">Run setup</div>
+      <div class="step-desc">Zero config. Run it in any JavaScript project. Scans for issues, generates your manifest, and installs the git hook — all in one shot.</div>
+      <span class="step-cmd">npx safelaunch setup</span>
     </div>
     <div class="step">
       <div class="step-num">STEP 01</div>
@@ -314,8 +306,8 @@
       <h2>Start in 30 seconds.</h2>
       <p>Free forever. Open source. Works with every JavaScript project. No account required.</p>
       <div class="install-box">
-        <span class="install-cmd">npm install -g safelaunch</span>
-        <button class="copy-btn" onclick="navigator.clipboard.writeText('npm install -g safelaunch'); this.textContent='copied!'; setTimeout(() => this.textContent='copy', 2000)">copy</button>
+        <span class="install-cmd">npx safelaunch setup</span>
+        <button class="copy-btn" onclick="navigator.clipboard.writeText('npx safelaunch setup'); this.textContent='copied!'; setTimeout(() => this.textContent='copy', 2000)">copy</button>
       </div>
       <div class="install-links">
         <a href="https://marketplace.visualstudio.com/items?itemName=Orches.deploycheck-vscode" target="_blank">VS Code Extension &rarr;</a>
@@ -340,9 +332,9 @@
 </div>
 <div class="cta">
   <h2>Never debug a broken environment again.</h2>
-  <p>safelaunch catches it before the push. Every time.</p>
+  <p>One command. Protected forever.</p>
   <div class="cta-actions">
-    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-primary">Install safelaunch &rarr;</a>
+    <a href="https://www.npmjs.com/package/safelaunch" target="_blank" class="btn-primary">npx safelaunch setup &rarr;</a>
     <a href="https://github.com/karthicedric7-cloud/safelaunch" target="_blank" class="btn-outline">View source</a>
   </div>
 </div>
